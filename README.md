@@ -102,6 +102,12 @@ Parameters:
 - `branch_id` — optional branch filter
 - `limit` — max records to return; default `50`, max `500`
 
+History lives in the server process's memory and is lost when it
+restarts. `MAX_HISTORY_SIZE` caps the retained records per session;
+when the cap is reached, recording a new thought removes the oldest.
+The `limit` parameter only controls how many of the newest matching
+records are returned. It does not change stored history.
+
 ### `clear_thinking_history`
 
 Clears one session or every session.
